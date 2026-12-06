@@ -99,12 +99,14 @@ p{margin:0;max-width:62ch}
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tier{border:1px solid var(--bd);background:var(--panel);padding:24px 22px;display:grid;gap:14px;align-content:start;min-width:0;
   clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-.tier.pro{border-color:var(--ac)}
+.tiers.areas{grid-template-columns:repeat(6,1fr)}.area{grid-column:span 2}.area:nth-child(n+4){grid-column:span 3}
+@media (max-width:900px){.tiers.areas{grid-template-columns:1fr 1fr}.area,.area:nth-child(n+4){grid-column:auto}.area:last-child{grid-column:1/-1}}
+@media (max-width:600px){.tiers.areas{grid-template-columns:1fr}.area:last-child{grid-column:auto}}
+.tier.area .price{text-transform:none;letter-spacing:0;font-size:19px}
 .tier .price{font:italic 700 18px var(--disp);color:var(--mu);letter-spacing:.03em;text-transform:uppercase}
 .tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
 .tier li{display:flex;gap:10px}
 .tier li::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;background:var(--ac);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
-.tier.free li::before{background:var(--w)}
 
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -125,7 +127,6 @@ footer{font-size:13px;color:var(--mu);display:grid;gap:6px;border-top:1px solid 
 .shot{flex:0 0 232px;scroll-snap-align:start;display:grid;gap:12px;align-content:start;margin:0}
 .phone{position:relative;border-radius:30px;padding:7px;background:var(--frame);box-shadow:0 14px 30px -18px rgba(11,20,48,.55)}
 .phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:24px;background:var(--surf2)}
-.phone .pro-tag{position:absolute;top:16px;right:-6px;padding:3px 12px;background:#ffd23f;color:#08130d;font:italic 700 13px var(--disp);letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .shot figcaption{display:grid;gap:4px}
 .shot figcaption b{font:italic 700 19px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
 .shot figcaption span{font-size:14px;color:var(--mu);line-height:1.4}
@@ -175,7 +176,7 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
       <h1><span lang-en>Lost 1–0.<br><em>Played well.</em></span><span lang-es>Perdiste 1–0.<br><em>Jugaste bien.</em></span></h1>
       <p class="lead"><span lang-en>xPitch rates every match against how strong your rival was. Know if you played well, not just if you won.</span><span lang-es>xPitch puntúa cada partido según la fuerza de tu rival. Sabe si jugaste bien, no solo si ganaste.</span></p>
       <div class="cta-row">
-        <a class="cta" href="#free-pro"><span lang-en>See what you get</span><span lang-es>Mira lo que incluye</span></a>
+        <a class="cta" href="#inside"><span lang-en>See inside the app</span><span lang-es>Mira la app por dentro</span></a>
         <span class="cta-note"><span lang-en>Coming to Google Play · Android first</span><span lang-es>Pronto en Google Play · primero en Android</span></span>
       </div>
     </div>
@@ -235,7 +236,7 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
       </figure>
       <figure class="shot">
         <div class="phone"><img class="img-light" src="shots/5-stats-light.webp" alt="Stats, Rivals: how the rival coach, pay-to-win players and peak division change your win rate" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/5-stats-dark.webp" alt="" width="390" height="844" loading="lazy"></div>
-        <figcaption><b lang-en>Know your rivals</b><b lang-es>Conoce a tus rivales</b><span lang-en>What changes your win rate: coach, pay-to-win players, division.</span><span lang-es>Qué cambia tu % de victorias: entrenador, jugadores de pago, división.</span></figcaption>
+        <figcaption><b lang-en>Know your rivals</b><b lang-es>Conoce a tus rivales</b><span lang-en>What changes your win rate: coach, pay-to-win players, division.</span><span lang-es>Qué cambia tu % de victorias: entrenador, jugadores pay-to-win, división.</span></figcaption>
       </figure>
       <figure class="shot">
         <div class="phone"><img class="img-light" src="shots/6-insights-light.webp" alt="Weekly missions with personal targets" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/6-insights-dark.webp" alt="" width="390" height="844" loading="lazy"></div>
@@ -262,29 +263,57 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
     </div>
   </section>
 
-  <section class="sec" id="free-pro">
-    <h2><span lang-en>What you get</span><span lang-es>Lo que incluye</span></h2>
-    <div class="tiers">
-      <div class="tier free">
-        <h3><span lang-en>Every match</span><span lang-es>Cada partido</span></h3>
-        <div class="price"><span lang-en>Free · no ads</span><span lang-es>Gratis · sin anuncios</span></div>
+  <section class="sec" id="inside">
+    <h2><span lang-en>Inside the app</span><span lang-es>Dentro de la app</span></h2>
+    <div class="tiers areas">
+      <div class="tier area">
+        <h3><span lang-en>Home</span><span lang-es>Inicio</span></h3>
+        <div class="price"><span lang-en>Your form on one screen</span><span lang-es>Tu forma en una pantalla</span></div>
         <ul>
-          <li><span lang-en>Unlimited matches, every field</span><span lang-es>Partidos ilimitados, todos los campos</span></li>
-          <li><span lang-en>A rating on every match</span><span lang-es>Nota en cada partido</span></li>
-          <li><span lang-en>Win chance before kick-off</span><span lang-es>Probabilidad de ganar antes del partido</span></li>
-          <li><span lang-en>Full breakdown of each rating</span><span lang-es>Desglose completo de cada nota</span></li>
-          <li><span lang-en>Backup file, Google Drive and CSV</span><span lang-es>Copia en archivo, Google Drive y CSV</span></li>
+          <li><span lang-en>Manager card: game score, condition, attack, defence and win rate</span><span lang-es>Ficha de mánager: nota de juego, forma, ataque, defensa y % de victorias</span></li>
+          <li><span lang-en>Par alert: are you getting more or less than expected?</span><span lang-es>Alerta de par: ¿sacas más o menos de lo esperado?</span></li>
+          <li><span lang-en>Matchday log: your latest session, points and ratings</span><span lang-es>Resumen de la jornada: tu última sesión, puntos y notas</span></li>
+          <li><span lang-en>Ranking points over time, with the change and your peak</span><span lang-es>Puntos de ranking en el tiempo, con el cambio y tu máximo</span></li>
         </ul>
       </div>
-      <div class="tier pro">
-        <h3><span lang-en>Your patterns</span><span lang-es>Tus patrones</span></h3>
-        <div class="price"><span lang-en>Free · no account</span><span lang-es>Gratis · sin cuenta</span></div>
+      <div class="tier area">
+        <h3><span lang-en>Matches</span><span lang-es>Partidos</span></h3>
+        <div class="price"><span lang-en>Every game you played</span><span lang-es>Todos tus partidos</span></div>
         <ul>
-          <li><span lang-en>Form, win rate and results by rival strength</span><span lang-es>Forma, % de victorias y resultados según el rival</span></li>
-          <li><span lang-en>What changes your win rate</span><span lang-es>Qué cambia tu % de victorias</span></li>
-          <li><span lang-en>Season summary and division ranking</span><span lang-es>Resumen de temporada y ranking de división</span></li>
-          <li><span lang-en>Weekly missions, medals and skill tree</span><span lang-es>Misiones semanales, medallas y árbol de habilidades</span></li>
-          <li><span lang-en>Light, dark and colour themes</span><span lang-es>Tema claro, oscuro y temas de color</span></li>
+          <li><span lang-en>Grouped by session or day, with rating and rival rank</span><span lang-es>Agrupados por sesión o día, con nota y ranking del rival</span></li>
+          <li><span lang-en>Search by rival; filter by season, coach or squad strength</span><span lang-es>Busca por rival; filtra por temporada, entrenador o valoración</span></li>
+          <li><span lang-en>Match report: win chance before kick-off and how the rating was built</span><span lang-es>Informe del partido: probabilidad antes del partido y cómo se calculó la nota</span></li>
+          <li><span lang-en>Head to head: your record and history against each rival</span><span lang-es>Cara a cara: tu historial contra cada rival</span></li>
+        </ul>
+      </div>
+      <div class="tier area">
+        <h3><span lang-en>Log</span><span lang-es>Registrar</span></h3>
+        <div class="price"><span lang-en>Ten seconds after the final whistle</span><span lang-es>Diez segundos tras el pitido final</span></div>
+        <ul>
+          <li><span lang-en>Quick log on one screen, or the full log in four steps</span><span lang-es>Registro rápido en una pantalla, o completo en cuatro pasos</span></li>
+          <li><span lang-en>Score, squads, divisions, home or away, connection</span><span lang-es>Marcador, valoraciones, divisiones, local o visitante, conexión</span></li>
+          <li><span lang-en>Remembers your last match and suggests past rivals</span><span lang-es>Recuerda tu último partido y sugiere rivales anteriores</span></li>
+          <li><span lang-en>Save it before kick-off, finish it after the match</span><span lang-es>Guárdalo antes de empezar y complétalo al terminar</span></li>
+        </ul>
+      </div>
+      <div class="tier area">
+        <h3><span lang-en>Stats</span><span lang-es>Estadísticas</span></h3>
+        <div class="price"><span lang-en>Form, rivals, progress and patterns</span><span lang-es>Forma, rivales, progreso y patrones</span></div>
+        <ul>
+          <li><span lang-en>Form: condition, streaks, real against expected points</span><span lang-es>Forma: estado, rachas, puntos reales frente a esperados</span></li>
+          <li><span lang-en>Rivals: results by rival strength, peak division, coach and pay-to-win players</span><span lang-es>Rivales: resultados según valoración, división máxima, entrenador y jugadores pay-to-win</span></li>
+          <li><span lang-en>Progress: season summaries, division ranking and every League phase</span><span lang-es>Progreso: resumen de temporadas, ranking de división y cada fase de la Liga</span></li>
+          <li><span lang-en>Patterns: scorelines, home or away, momentum and a win calculator</span><span lang-es>Patrones: marcadores, local o visitante, momentum y calculadora de victoria</span></li>
+        </ul>
+      </div>
+      <div class="tier area">
+        <h3><span lang-en>Insights</span><span lang-es>Insights</span></h3>
+        <div class="price"><span lang-en>Goals and curious facts</span><span lang-es>Objetivos y datos curiosos</span></div>
+        <ul>
+          <li><span lang-en>Skill tree: 30 skills in 6 groups, from your own results</span><span lang-es>Árbol de habilidades: 30 habilidades en 6 grupos, con tus resultados</span></li>
+          <li><span lang-en>Weekly missions with personal targets</span><span lang-es>Misiones semanales con objetivos personales</span></li>
+          <li><span lang-en>Season and career medals and records</span><span lang-es>Medallas y récords de temporada y de carrera</span></li>
+          <li><span lang-en>Curious stats about the way you play</span><span lang-es>Datos curiosos sobre tu forma de jugar</span></li>
         </ul>
       </div>
     </div>
