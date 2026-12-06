@@ -99,10 +99,20 @@ p{margin:0;max-width:62ch}
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tier{border:1px solid var(--bd);background:var(--panel);padding:24px 22px;display:grid;gap:14px;align-content:start;min-width:0;
   clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-.tiers.areas{grid-template-columns:repeat(6,1fr)}.area{grid-column:span 2}.area:nth-child(n+4){grid-column:span 3}
-@media (max-width:900px){.tiers.areas{grid-template-columns:1fr 1fr}.area,.area:nth-child(n+4){grid-column:auto}.area:last-child{grid-column:1/-1}}
-@media (max-width:600px){.tiers.areas{grid-template-columns:1fr}.area:last-child{grid-column:auto}}
-.tier.area .price{text-transform:none;letter-spacing:0;font-size:19px}
+.mu-note{margin:-12px 0 0;color:var(--mu);font-size:15px}
+.area-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;padding:28px 0;border-top:1px solid var(--bd)}
+.area-row:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.area-row:nth-of-type(even) .area-txt{order:2}
+.area-txt h3{font:italic 700 30px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+.area-txt .price{font:italic 600 20px var(--disp);color:var(--ac);margin-bottom:14px}
+.area-txt ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px}
+.area-txt li{display:flex;gap:10px}
+.area-txt li::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;background:var(--ac);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.area-wdg{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wdg{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 10px 28px rgba(8,20,60,.18);background:var(--panel)}
+.wdg img{display:block;width:100%;height:auto}
+@media (max-width:820px){.area-row{grid-template-columns:1fr;gap:20px}.area-row:nth-of-type(even){grid-template-columns:1fr}.area-row:nth-of-type(even) .area-txt{order:0}
+ .area-wdg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+ .wdg{flex:0 0 78%;scroll-snap-align:start}}
 .tier .price{font:italic 700 18px var(--disp);color:var(--mu);letter-spacing:.03em;text-transform:uppercase}
 .tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
 .tier li{display:flex;gap:10px}
@@ -265,8 +275,9 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
 
   <section class="sec" id="inside">
     <h2><span lang-en>Inside the app</span><span lang-es>Dentro de la app</span></h2>
-    <div class="tiers areas">
-      <div class="tier area">
+    <p class="mu-note"><span lang-en>Real widgets from the app, filled with its sample matches.</span><span lang-es>Widgets reales de la app, con sus partidos de ejemplo.</span></p>
+    <div class="area-row">
+      <div class="area-txt">
         <h3><span lang-en>Home</span><span lang-es>Inicio</span></h3>
         <div class="price"><span lang-en>Your form on one screen</span><span lang-es>Tu forma en una pantalla</span></div>
         <ul>
@@ -276,7 +287,10 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
           <li><span lang-en>Ranking points over time, with the change and your peak</span><span lang-es>Puntos de ranking en el tiempo, con el cambio y tu máximo</span></li>
         </ul>
       </div>
-      <div class="tier area">
+      <div class="area-wdg"><figure class="wdg"><img class="img-light" src="widgets/home-manager-light.webp" alt="Manager card: game score, attack, defence, win rate and ranking points" width="362" height="525" loading="lazy"><img class="img-dark" src="widgets/home-manager-dark.webp" alt="" width="362" height="525" loading="lazy"></figure><figure class="wdg"><img class="img-light" src="widgets/home-matchday-light.webp" alt="Matchday log: the latest session with points and ratings" width="362" height="307" loading="lazy"><img class="img-dark" src="widgets/home-matchday-dark.webp" alt="" width="362" height="307" loading="lazy"></figure></div>
+    </div>
+    <div class="area-row">
+      <div class="area-txt">
         <h3><span lang-en>Matches</span><span lang-es>Partidos</span></h3>
         <div class="price"><span lang-en>Every game you played</span><span lang-es>Todos tus partidos</span></div>
         <ul>
@@ -286,7 +300,10 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
           <li><span lang-en>Head to head: your record and history against each rival</span><span lang-es>Cara a cara: tu historial contra cada rival</span></li>
         </ul>
       </div>
-      <div class="tier area">
+      <div class="area-wdg"><figure class="wdg"><img class="img-light" src="widgets/matches-before-light.webp" alt="Before kick-off: win, draw and loss chances" width="362" height="228" loading="lazy"><img class="img-dark" src="widgets/matches-before-dark.webp" alt="" width="362" height="228" loading="lazy"></figure><figure class="wdg"><img class="img-light" src="widgets/matches-after-light.webp" alt="After the whistle: the rating and how it was built" width="362" height="423" loading="lazy"><img class="img-dark" src="widgets/matches-after-dark.webp" alt="" width="362" height="423" loading="lazy"></figure></div>
+    </div>
+    <div class="area-row">
+      <div class="area-txt">
         <h3><span lang-en>Log</span><span lang-es>Registrar</span></h3>
         <div class="price"><span lang-en>Ten seconds after the final whistle</span><span lang-es>Diez segundos tras el pitido final</span></div>
         <ul>
@@ -296,7 +313,10 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
           <li><span lang-en>Save it before kick-off, finish it after the match</span><span lang-es>Guárdalo antes de empezar y complétalo al terminar</span></li>
         </ul>
       </div>
-      <div class="tier area">
+      <div class="area-wdg"><figure class="wdg"><img class="img-light" src="widgets/log-quick-light.webp" alt="Quick log: the match on one screen" width="390" height="586" loading="lazy"><img class="img-dark" src="widgets/log-quick-dark.webp" alt="" width="390" height="586" loading="lazy"></figure><figure class="wdg"><img class="img-light" src="widgets/log-full-light.webp" alt="Full log: four steps with a recap card" width="390" height="373" loading="lazy"><img class="img-dark" src="widgets/log-full-dark.webp" alt="" width="390" height="373" loading="lazy"></figure></div>
+    </div>
+    <div class="area-row">
+      <div class="area-txt">
         <h3><span lang-en>Stats</span><span lang-es>Estadísticas</span></h3>
         <div class="price"><span lang-en>Form, rivals, progress and patterns</span><span lang-es>Forma, rivales, progreso y patrones</span></div>
         <ul>
@@ -306,16 +326,20 @@ html:not(.es) [lang-es],html.es [lang-en]{display:none!important}
           <li><span lang-en>Patterns: scorelines, home or away, momentum and a win calculator</span><span lang-es>Patrones: marcadores, local o visitante, momentum y calculadora de victoria</span></li>
         </ul>
       </div>
-      <div class="tier area">
+      <div class="area-wdg"><figure class="wdg"><img class="img-light" src="widgets/stats-ratings-light.webp" alt="Match ratings of the last 10 games" width="362" height="315" loading="lazy"><img class="img-dark" src="widgets/stats-ratings-dark.webp" alt="" width="362" height="315" loading="lazy"></figure><figure class="wdg"><img class="img-light" src="widgets/stats-rivals-light.webp" alt="Expected against real points by rival level" width="362" height="385" loading="lazy"><img class="img-dark" src="widgets/stats-rivals-dark.webp" alt="" width="362" height="385" loading="lazy"></figure></div>
+    </div>
+    <div class="area-row">
+      <div class="area-txt">
         <h3><span lang-en>Insights</span><span lang-es>Insights</span></h3>
         <div class="price"><span lang-en>Goals and curious facts</span><span lang-es>Objetivos y datos curiosos</span></div>
         <ul>
-          <li><span lang-en>Skill tree: 30 skills in 6 groups, from your own results</span><span lang-es>Árbol de habilidades: 30 habilidades en 6 grupos, con tus resultados</span></li>
+          <li><span lang-en>Records within reach, streaks and season bests</span><span lang-es>Récords a tu alcance, rachas y mejores temporadas</span></li>
           <li><span lang-en>Weekly missions with personal targets</span><span lang-es>Misiones semanales con objetivos personales</span></li>
-          <li><span lang-en>Season and career medals and records</span><span lang-es>Medallas y récords de temporada y de carrera</span></li>
+          <li><span lang-en>Season and career medals</span><span lang-es>Medallas de temporada y de carrera</span></li>
           <li><span lang-en>Curious stats about the way you play</span><span lang-es>Datos curiosos sobre tu forma de jugar</span></li>
         </ul>
       </div>
+      <div class="area-wdg"><figure class="wdg"><img class="img-light" src="widgets/ins-missions-light.webp" alt="Weekly missions with personal targets" width="362" height="745" loading="lazy"><img class="img-dark" src="widgets/ins-missions-dark.webp" alt="" width="362" height="745" loading="lazy"></figure><figure class="wdg"><img class="img-light" src="widgets/ins-records-light.webp" alt="Records within reach" width="362" height="746" loading="lazy"><img class="img-dark" src="widgets/ins-records-dark.webp" alt="" width="362" height="746" loading="lazy"></figure></div>
     </div>
   </section>
 
