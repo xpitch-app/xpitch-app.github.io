@@ -1,0 +1,325 @@
+<title>xPitch Match Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Layout: one narrow column like the app itself; a hero split into claim + live match card, then steps, tiers, trust, footer. Tokens copied from the app (src/styles/01-base.css). */
+:root{
+  --bg:#e6ecf7;--bg2:#c3d4f4;--panel:rgba(255,255,255,.94);--surf2:#e8eef9;--tx:#0b1430;--mu:#4f6089;--bd:#c6d3ec;
+  --ac:#0f62e6;--ac2:#d97706;--line:#6fc3ff;--sel1:#1238d6;--sel2:#1a6cf5;--w:#12a35b;--d:#8a96b4;--l:#d9384a;--sb1:#0d2a7c;--sb2:#0a1640;
+  --stripe:rgba(90,150,255,.06);--frame:#0b1430;
+  --lg-tile:#ffffff;--lg-edge:#c6d3ec;--lg-goal:#0b1430;--lg-line:#6b7aa0;--lg-shot:#8a96b4;--lg-hit:#0f62e6;
+  --disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#060b1c;--bg2:#12286a;--panel:rgba(14,27,66,.78);--surf2:rgba(255,255,255,.07);--tx:#eef3ff;--mu:#93a6d6;--bd:rgba(120,170,255,.26);
+  --ac:#4cc9ff;--ac2:#ffb454;--line:#6fd2ff;--w:#36d98a;--d:#8f9bbd;--l:#ff5d68;--sb1:#103a9e;--sb2:#0a1844;--stripe:rgba(90,150,255,.05);--frame:#2a3a6e;
+  --lg-tile:#0f1b44;--lg-edge:#0f1b44;--lg-goal:#eef3ff;--lg-line:#93a6d6;--lg-shot:#8f9bbd;--lg-hit:#4cc9ff}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#060b1c;--bg2:#12286a;--panel:rgba(14,27,66,.78);--surf2:rgba(255,255,255,.07);--tx:#eef3ff;--mu:#93a6d6;--bd:rgba(120,170,255,.26);
+  --ac:#4cc9ff;--ac2:#ffb454;--line:#6fd2ff;--w:#36d98a;--d:#8f9bbd;--l:#ff5d68;--sb1:#103a9e;--sb2:#0a1844;--stripe:rgba(90,150,255,.05);--frame:#2a3a6e;
+  --lg-tile:#0f1b44;--lg-edge:#0f1b44;--lg-goal:#eef3ff;--lg-line:#93a6d6;--lg-shot:#8f9bbd;--lg-hit:#4cc9ff}
+
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:17px/1.55 var(--body);
+  background:repeating-linear-gradient(115deg,transparent 0 54px,var(--stripe) 54px 56px),radial-gradient(120% 55% at 85% -8%,var(--bg2),transparent 65%),var(--bg);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:72px;padding-block:20px 48px}
+a{color:var(--ac)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+
+/* type */
+.disp{font-family:var(--disp);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:.95}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:italic 800 clamp(46px,9vw,88px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+h1 em{font-style:inherit;color:var(--ac)}
+h2{font:italic 700 clamp(30px,5vw,42px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:12px}
+h2::before{content:"";flex:none;width:7px;height:30px;background:linear-gradient(var(--line),var(--sel1));transform:skewX(-14deg)}
+h3{font:italic 700 24px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+p{margin:0;max-width:62ch}
+.mu{color:var(--mu)}
+.eyebrow{font:italic 700 15px var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--mu)}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:italic 700 28px/1 var(--disp)}
+.brand .bx{color:var(--ac)}
+.lang{display:flex;gap:4px}
+.lang button{border:0;padding:7px 14px;background:var(--surf2);color:var(--mu);font:italic 700 15px var(--disp);letter-spacing:.06em;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.lang button[aria-pressed="true"]{background:linear-gradient(100deg,var(--sel1),var(--sel2));color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-copy{display:grid;gap:22px;min-width:0}
+.hero-copy .lead{font-size:19px;color:var(--mu)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;background:linear-gradient(100deg,var(--sel1),var(--sel2));color:#fff;text-decoration:none;font:italic 700 22px var(--disp);text-transform:uppercase;letter-spacing:.05em;box-shadow:inset 0 -4px 0 var(--line);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.cta-note{font-size:14px;color:var(--mu)}
+
+/* match card (the app's .score look) */
+.match{position:relative;color:#f2f6ff;background:linear-gradient(135deg,var(--sb1),var(--sb2));border:1px solid rgba(120,190,255,.5);padding:22px 20px 20px;display:grid;gap:16px;
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));min-width:0}
+.match .tag{font:italic 700 13px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#a9bbe6;display:flex;justify-content:space-between;gap:8px}
+.sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.sc .tm{font:500 14px var(--body);color:#a9bbe6}
+.sc .tm b{display:block;font:italic 700 20px/1.1 var(--disp);color:#f2f6ff;letter-spacing:.02em}
+.sc .num{font:italic 800 64px/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.res{justify-self:center;padding:4px 16px;background:#ff6b75;color:#08130d;font:italic 700 15px var(--disp);letter-spacing:.08em;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.rating{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.rating .big{grid-row:span 2;font:italic 800 58px/1 var(--disp);color:#36d98a;font-variant-numeric:tabular-nums}
+.rating .lbl{font:italic 700 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.rating .sub{font-size:14px;color:#a9bbe6}
+.bar{display:flex;height:10px;gap:2px}
+.bar span{display:block}
+.legend{display:flex;justify-content:space-between;font:500 13px var(--body);color:#a9bbe6;font-variant-numeric:tabular-nums}
+.example{font-size:12px;color:#a9bbe6;opacity:.85}
+
+/* steps */
+.sec{display:grid;gap:28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--bd);padding:22px 20px;display:grid;gap:10px;align-content:start;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.step .n{counter-increment:s;font:italic 800 44px/1 var(--disp);color:var(--ac)}
+.step .n::before{content:counter(s)}
+.step p{font-size:16px;color:var(--mu)}
+
+/* scale explainer */
+.scale{display:grid;gap:14px}
+.scale-track{position:relative;height:56px}
+.scale-line{position:absolute;left:0;right:0;top:26px;height:4px;background:linear-gradient(90deg,var(--l),var(--d) 50%,var(--w))}
+.pin{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font:italic 700 17px var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pin::after{content:"";width:3px;height:22px;background:var(--tx);order:2}
+.pin span{order:1}
+.scale-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:15px;color:var(--mu)}
+.scale-notes b{display:block;color:var(--tx);font:italic 700 19px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.scale-notes div:nth-child(2){text-align:center}.scale-notes div:nth-child(3){text-align:right}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tier{border:1px solid var(--bd);background:var(--panel);padding:24px 22px;display:grid;gap:14px;align-content:start;min-width:0;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.tier.pro{border-color:var(--ac)}
+.tier .price{font:italic 700 18px var(--disp);color:var(--mu);letter-spacing:.03em;text-transform:uppercase}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.tier li{display:flex;gap:10px}
+.tier li::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;background:var(--ac);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.tier.free li::before{background:var(--w)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust div{display:grid;gap:6px;border-top:3px solid var(--line);padding-top:12px;min-width:0}
+.trust b{font:italic 700 21px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.trust span{font-size:15px;color:var(--mu)}
+
+/* closing */
+.close{display:grid;gap:18px;justify-items:start;padding:36px 28px;background:linear-gradient(135deg,var(--sb1),var(--sb2));color:#f2f6ff;
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.close h2{color:#f2f6ff}
+.close p{color:#c4d2f2}
+footer{font-size:13px;color:var(--mu);display:grid;gap:6px;border-top:1px solid var(--bd);padding-top:20px}
+
+/* sample-match screenshots: a scroll-snap row of phone frames; the light or dark shot follows the theme */
+.shots-intro{display:grid;gap:10px}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin:0 -2px;scrollbar-width:thin}
+.shot{flex:0 0 232px;scroll-snap-align:start;display:grid;gap:12px;align-content:start;margin:0}
+.phone{position:relative;border-radius:30px;padding:7px;background:var(--frame);box-shadow:0 14px 30px -18px rgba(11,20,48,.55)}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:24px;background:var(--surf2)}
+.phone .pro-tag{position:absolute;top:16px;right:-6px;padding:3px 12px;background:#ffd23f;color:#08130d;font:italic 700 13px var(--disp);letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.shot figcaption{display:grid;gap:4px}
+.shot figcaption b{font:italic 700 19px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.shot figcaption span{font-size:14px;color:var(--mu);line-height:1.4}
+.img-dark{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .img-dark{display:block!important}:root:not([data-theme="light"]) .img-light{display:none!important}}
+:root[data-theme="dark"] .img-dark{display:block!important}
+:root[data-theme="dark"] .img-light{display:none!important}
+.swipe{font-size:13px;color:var(--mu)}
+@media (min-width:1000px){.swipe{display:none}}
+
+/* language */
+[lang-es]{display:none}
+html.es [lang-en]{display:none}
+html.es [lang-es]{display:revert}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .steps,.tiers{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr 1fr}
+}
+@media (max-width:460px){
+  .wrap{gap:56px}
+  .trust{grid-template-columns:1fr}
+  .scale-notes{font-size:13px}
+  .sc .num{font-size:52px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rating .big{animation:pop .6s .3s both}
+  @keyframes pop{from{transform:scale(.85);opacity:.4}to{transform:none;opacity:1}}
+}
+  footer .legal{display:block;margin-bottom:10px}footer .legal a{color:inherit}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><rect x="0.75" y="0.75" width="98.5" height="98.5" rx="22" fill="var(--lg-tile)" stroke="var(--lg-edge)" stroke-width="1.5"/><rect x="38" y="13" width="24" height="5" rx="1.5" fill="var(--lg-goal)"/><rect x="20" y="18" width="60" height="32" fill="none" stroke="var(--lg-line)" stroke-width="3"/><rect x="36" y="18" width="28" height="12" fill="none" stroke="var(--lg-line)" stroke-width="3"/><path d="M40 50 A12 12 0 0 0 60 50" fill="none" stroke="var(--lg-line)" stroke-width="3"/><g fill="var(--lg-shot)"><circle cx="30" cy="40" r="3.5"/><circle cx="70" cy="36" r="3.5"/><circle cx="64" cy="62" r="3.5"/><circle cx="34" cy="70" r="3.5"/><circle cx="52" cy="78" r="3.5"/></g><circle cx="50" cy="38" r="6.5" fill="var(--lg-hit)"/><circle cx="42" cy="58" r="5" fill="var(--lg-hit)"/></svg>
+      <span><span class="bx">x</span>Pitch</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span lang-en>Match tracker for eFootball players</span><span lang-es>Registro de partidos para jugadores de eFootball</span></div>
+      <h1><span lang-en>Lost 1–0.<br><em>Played well.</em></span><span lang-es>Perdiste 1–0.<br><em>Jugaste bien.</em></span></h1>
+      <p class="lead"><span lang-en>xPitch rates every match against how strong your rival was. Know if you played well, not just if you won.</span><span lang-es>xPitch puntúa cada partido según la fuerza de tu rival. Sabe si jugaste bien, no solo si ganaste.</span></p>
+      <div class="cta-row">
+        <a class="cta" href="#free-pro"><span lang-en>See what's free</span><span lang-es>Mira qué es gratis</span></a>
+        <span class="cta-note"><span lang-en>Coming to Google Play · Android first</span><span lang-es>Pronto en Google Play · primero en Android</span></span>
+      </div>
+    </div>
+
+    <article class="match" aria-label="Example match detail">
+      <div class="tag"><span lang-en>Division 3 · Away</span><span lang-es>División 3 · Visitante</span><span lang-en>Example</span><span lang-es>Ejemplo</span></div>
+      <div class="sc">
+        <div class="tm"><b lang-en>You</b><b lang-es>Tú</b>3,010</div>
+        <div class="num">0–1</div>
+        <div class="tm"><b lang-en>Rival</b><b lang-es>Rival</b>3,412</div>
+      </div>
+      <div class="res"><span lang-en>LOSS</span><span lang-es>DERROTA</span></div>
+      <div>
+        <div class="legend" style="margin-bottom:6px"><span lang-en>Win chance before kick-off</span><span lang-es>Probabilidad antes del partido</span></div>
+        <div class="bar" aria-hidden="true"><span style="width:22%;background:#36d98a"></span><span style="width:24%;background:#8f9bbd"></span><span style="width:54%;background:#ff6b75"></span></div>
+        <div class="legend" style="margin-top:6px"><span lang-en>Win 22%</span><span lang-es>Victoria 22%</span><span lang-en>Draw 24%</span><span lang-es>Empate 24%</span><span lang-en>Loss 54%</span><span lang-es>Derrota 54%</span></div>
+      </div>
+      <div class="rating">
+        <div class="big">6.4</div>
+        <div class="lbl"><span lang-en>Better than expected</span><span lang-es>Mejor de lo esperado</span></div>
+        <div class="sub"><span lang-en>A narrow loss to a rival 400 points stronger.</span><span lang-es>Derrota ajustada contra un rival 400 puntos más fuerte.</span></div>
+      </div>
+      <div class="example"><span lang-en>Sample match from the app's demo data.</span><span lang-es>Partido de ejemplo de los datos de demostración.</span></div>
+    </article>
+  </section>
+
+  <section class="sec">
+    <h2><span lang-en>How it works</span><span lang-es>Cómo funciona</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n"></div><h3><span lang-en>Log the match</span><span lang-es>Registra el partido</span></h3><p><span lang-en>Score, rival strength and division. Ten seconds after the final whistle.</span><span lang-es>Marcador, fuerza y división del rival. Diez segundos tras el pitido final.</span></p></div>
+      <div class="step"><div class="n"></div><h3><span lang-en>Get a rating</span><span lang-es>Recibe una nota</span></h3><p><span lang-en>6.0 means the result was as expected. Above is better, below is worse.</span><span lang-es>6.0 significa el resultado esperado. Por encima, mejor; por debajo, peor.</span></p></div>
+      <div class="step"><div class="n"></div><h3><span lang-en>See your patterns</span><span lang-es>Descubre tus patrones</span></h3><p><span lang-en>Form, rivals, seasons, medals and weekly missions, all from your own matches.</span><span lang-es>Forma, rivales, temporadas, medallas y misiones semanales, todo con tus partidos.</span></p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="shots-h">
+    <div class="shots-intro">
+      <h2 id="shots-h"><span lang-en>Try it with sample matches</span><span lang-es>Pruébala con partidos de ejemplo</span></h2>
+      <p class="mu"><span lang-en>One tap on the first screen fills the app with about 120 made-up matches, so you see every screen before you log your own. Nothing is saved, and one more tap clears them.</span><span lang-es>Un toque en la primera pantalla llena la app con unos 120 partidos inventados, para que veas todas las pantallas antes de registrar los tuyos. No se guarda nada y otro toque los borra.</span></p>
+    </div>
+    <div class="shots" tabindex="0" aria-label="App screenshots">
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/1-welcome-light.webp" alt="Welcome screen with the Explore with sample matches button" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/1-welcome-dark.webp" alt="" width="390" height="844" loading="lazy"></div>
+        <figcaption><b lang-en>Start with samples</b><b lang-es>Empieza con ejemplos</b><span lang-en>Explore a full app before your first match.</span><span lang-es>Explora la app llena antes de tu primer partido.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/2-home-light.webp" alt="Home screen with the manager card: average rating 6.5, attack, defence, win rate and unbeaten run" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/2-home-dark.webp" alt="" width="390" height="844" loading="lazy"></div>
+        <figcaption><b lang-en>Your form at a glance</b><b lang-es>Tu forma de un vistazo</b><span lang-en>Average rating, attack, defence and unbeaten run.</span><span lang-es>Nota media, ataque, defensa y racha sin perder.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/3-matches-light.webp" alt="Match list grouped by session, with a rating on every match" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/3-matches-dark.webp" alt="" width="390" height="844" loading="lazy"></div>
+        <figcaption><b lang-en>Every match rated</b><b lang-es>Cada partido con nota</b><span lang-en>Grouped by session, searchable by rival.</span><span lang-es>Agrupados por sesión, con búsqueda por rival.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/4-detail-light.webp" alt="Match detail: win chance before kick-off and how the rating was built" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/4-detail-dark.webp" alt="" width="390" height="844" loading="lazy"><span class="pro-tag">PRO</span></div>
+        <figcaption><b lang-en>Before and after</b><b lang-es>Antes y después</b><span lang-en>Win chance before kick-off and how the rating was built.</span><span lang-es>Probabilidad antes del partido y cómo se calculó la nota.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/5-stats-light.webp" alt="Rival cards with record and goals against each rival" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/5-stats-dark.webp" alt="" width="390" height="844" loading="lazy"><span class="pro-tag">PRO</span></div>
+        <figcaption><b lang-en>Know your rivals</b><b lang-es>Conoce a tus rivales</b><span lang-en>Your record against every rival you meet again.</span><span lang-es>Tu historial contra cada rival que repites.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone"><img class="img-light" src="shots/6-insights-light.webp" alt="Skill tree radar with attack, technique, stamina, defense, power and speed" width="390" height="844" loading="lazy"><img class="img-dark" src="shots/6-insights-dark.webp" alt="" width="390" height="844" loading="lazy"><span class="pro-tag">PRO</span></div>
+        <figcaption><b lang-en>Your skill tree</b><b lang-es>Tu árbol de habilidades</b><span lang-en>Six groups built from your own results.</span><span lang-es>Seis grupos creados con tus resultados.</span></figcaption>
+      </figure>
+    </div>
+    <div class="swipe"><span lang-en>Swipe for more screens →</span><span lang-es>Desliza para ver más →</span></div>
+  </section>
+
+  <section class="sec">
+    <h2><span lang-en>The rating</span><span lang-es>La nota</span></h2>
+    <div class="scale">
+      <div class="scale-track" aria-hidden="true">
+        <div class="scale-line"></div>
+        <div class="pin" style="left:22%"><span>5.8</span></div>
+        <div class="pin" style="left:50%"><span>6.0</span></div>
+        <div class="pin" style="left:68%"><span>6.4</span></div>
+      </div>
+      <div class="scale-notes">
+        <div><b lang-en>Win, 5.8</b><b lang-es>Victoria, 5.8</b><span lang-en>Scraped past a much weaker team.</span><span lang-es>Ganaste por poco a un equipo mucho más débil.</span></div>
+        <div><b lang-en>6.0</b><b lang-es>6.0</b><span lang-en>Exactly what was expected.</span><span lang-es>Justo lo esperado.</span></div>
+        <div><b lang-en>Loss, 6.4</b><b lang-es>Derrota, 6.4</b><span lang-en>Pushed a far stronger rival.</span><span lang-es>Plantaste cara a un rival mucho más fuerte.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="free-pro">
+    <h2><span lang-en>Free and Pro</span><span lang-es>Gratis y Pro</span></h2>
+    <div class="tiers">
+      <div class="tier free">
+        <h3>xPitch Free</h3>
+        <div class="price"><span lang-en>Free, with ads</span><span lang-es>Gratis, con anuncios</span></div>
+        <ul>
+          <li><span lang-en>Unlimited matches, every field</span><span lang-es>Partidos ilimitados, todos los campos</span></li>
+          <li><span lang-en>Match rating on every match</span><span lang-es>Nota en cada partido</span></li>
+          <li><span lang-en>Form, win rate and results by rival strength</span><span lang-es>Forma, % de victorias y resultados según el rival</span></li>
+          <li><span lang-en>Season summary and division ranking</span><span lang-es>Resumen de temporada y ranking de división</span></li>
+          <li><span lang-en>Season medals and weekly missions</span><span lang-es>Medallas de temporada y misiones semanales</span></li>
+          <li><span lang-en>Backup file and CSV export</span><span lang-es>Copia de seguridad y exportación a CSV</span></li>
+        </ul>
+      </div>
+      <div class="tier pro">
+        <h3>xPitch Pro</h3>
+        <div class="price"><span lang-en>7 days free, then a subscription · no ads</span><span lang-es>7 días gratis, luego suscripción · sin anuncios</span></div>
+        <ul>
+          <li><span lang-en>Win chance before every match</span><span lang-es>Probabilidad de ganar antes de cada partido</span></li>
+          <li><span lang-en>Full breakdown of each rating</span><span lang-es>Desglose completo de cada nota</span></li>
+          <li><span lang-en>How hard your season really was</span><span lang-es>Lo difícil que fue de verdad tu temporada</span></li>
+          <li><span lang-en>Rival rankings and head to head</span><span lang-es>Rankings de rivales y cara a cara</span></li>
+          <li><span lang-en>Records, career medals and skill tree</span><span lang-es>Récords, medallas de carrera y árbol de habilidades</span></li>
+          <li><span lang-en>All themes</span><span lang-es>Todos los temas</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Your data">
+    <div><b lang-en>No account</b><b lang-es>Sin cuenta</b><span lang-en>Open the app and log your first match.</span><span lang-es>Abre la app y registra tu primer partido.</span></div>
+    <div><b lang-en>Works offline</b><b lang-es>Sin conexión</b><span lang-en>Everything runs on your phone.</span><span lang-es>Todo funciona en tu móvil.</span></div>
+    <div><b lang-en>Your data stays yours</b><b lang-es>Tus datos son tuyos</b><span lang-en>Backup and export are free forever.</span><span lang-es>Copia y exportación gratis para siempre.</span></div>
+    <div><b lang-en>Try it filled</b><b lang-es>Pruébala llena</b><span lang-en>Explore sample matches before logging yours.</span><span lang-es>Explora partidos de ejemplo antes de los tuyos.</span></div>
+  </section>
+
+  <section class="close">
+    <h2><span lang-en>Stop guessing</span><span lang-es>Deja de adivinar</span></h2>
+    <p><span lang-en>Bad luck or bad form? Log ten matches and you'll know. xPitch comes to Google Play first, then iPhone.</span><span lang-es>¿Mala suerte o mala forma? Registra diez partidos y lo sabrás. xPitch llega primero a Google Play y después a iPhone.</span></p>
+  </section>
+
+  <footer>
+    <nav class="legal"><a href="privacy.html"><span lang-en>Privacy</span><span lang-es>Privacidad</span></a> · <a href="terms.html"><span lang-en>Terms</span><span lang-es>Condiciones</span></a><!-- #50: add back " · Join the test" (test.html) once the Google Group and Play test links exist --></nav>
+    <span lang-en>xPitch is an independent app made by a player for players. It is not affiliated with, endorsed by or connected to Konami. eFootball is a trademark of Konami Digital Entertainment.</span>
+    <span lang-es>xPitch es una app independiente hecha por un jugador para jugadores. No está afiliada, respaldada ni relacionada con Konami. eFootball es una marca registrada de Konami Digital Entertainment.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,en=document.getElementById('l-en'),es=document.getElementById('l-es');
+  function set(l){root.classList.toggle('es',l==='es');root.lang=l;en.setAttribute('aria-pressed',l==='en');es.setAttribute('aria-pressed',l==='es');try{localStorage.setItem('xp-lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('xp-lang')}catch(e){}
+  if(saved==='es'||(!saved&&/^es/i.test(navigator.language||'')))set('es');
+  en.addEventListener('click',function(){set('en')});
+  es.addEventListener('click',function(){set('es')});
+})();
+</script>
